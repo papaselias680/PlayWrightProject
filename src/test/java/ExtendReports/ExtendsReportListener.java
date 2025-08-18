@@ -14,9 +14,7 @@ public class ExtendsReportListener  implements ITestListener {
 
 
     @Override
-    public void onTestStart(TestResult result) {
-        // Create a new test in the extent report for each test method
-        // and associate it with the current thread
+    public void onTestStart(ITestResult result) {
         ExtentTest test = extentReports.createTest(result.getMethod().getMethodName());
         extentTest.set(test);
     }
@@ -33,12 +31,14 @@ public class ExtendsReportListener  implements ITestListener {
         extentTest.get().fail("Test failed: " + result.getMethod().getMethodName() + " - " + result.getThrowable());
 
     }
+
     @Override
     public void onTestSkipped(ITestResult result) {
         // Log the skipped test
         extentTest.get().skip("Test skipped: " + result.getMethod().getMethodName());
     }
 
+    @Override
     public void onFinish(ITestContext context) {
         // Flush the extent reports at the end of the test run
         extentReports.flush();
