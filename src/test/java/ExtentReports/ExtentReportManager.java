@@ -1,4 +1,4 @@
-package ExtendReports;
+package ExtentReports;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
@@ -7,7 +7,7 @@ import com.aventstack.extentreports.reporter.configuration.Theme;
 
 public class ExtentReportManager {
 
-    private static String reportDir = System.getProperty("user.dir") + "/Reports";
+    private static String reportDir = System.getProperty("user.dir") + "/Reports/TestReport.html";
 
     private static ExtentReports extentReports;
     private static ExtentSparkReporter extentSparkReporter;
@@ -19,7 +19,7 @@ public class ExtentReportManager {
 
         extentSparkReporter.config().setDocumentTitle("Extent report");
         extentSparkReporter.config().setTheme(Theme.DARK);
-        extentSparkReporter.config().setReportName("Ndosi Automation");
+        extentSparkReporter.config().setReportName("Test Evidence");
         extentReports.setSystemInfo("OS", System.getProperty("os.name"));
         extentReports.setSystemInfo("Execution Machine", System.getProperty("user.name"));
 
