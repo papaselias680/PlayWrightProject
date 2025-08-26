@@ -7,7 +7,7 @@ import org.testng.ITestResult;
 import org.testng.ITestContext;
 
 
-public class ExtendsReportListener  implements ITestListener {
+public class Listener implements ITestListener {
 
     public static ExtentReports extentReports = ExtentReportManager.extentSetup();
     private static ThreadLocal<ExtentTest> extentTest = new ThreadLocal<>();
